@@ -1,0 +1,11 @@
+build/
+android/build/
+android/dist/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+.env*
+.DS_Store

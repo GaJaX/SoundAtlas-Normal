@@ -1,0 +1,506 @@
+[
+  {
+    "source": "462462",
+    "kind": "pack",
+    "file": "pcm/00.dpc",
+    "n": 325440
+  },
+  {
+    "source": "462462",
+    "kind": "floor",
+    "file": "pcm/01.dpc",
+    "n": 241344
+  },
+  {
+    "source": "462462",
+    "kind": "pack",
+    "file": "pcm/02.dpc",
+    "n": 289152
+  },
+  {
+    "source": "462462",
+    "kind": "pack",
+    "file": "pcm/03.dpc",
+    "n": 313344
+  },
+  {
+    "source": "462462",
+    "kind": "floor",
+    "file": "pcm/04.dpc",
+    "n": 337536
+  },
+  {
+    "source": "191738",
+    "kind": "pack",
+    "file": "pcm/05.dpc",
+    "n": 241344
+  },
+  {
+    "source": "191738",
+    "kind": "pack",
+    "file": "pcm/06.dpc",
+    "n": 277632
+  },
+  {
+    "source": "191738",
+    "kind": "pack",
+    "file": "pcm/07.dpc",
+    "n": 265536
+  },
+  {
+    "source": "191738",
+    "kind": "floor",
+    "file": "pcm/08.dpc",
+    "n": 265536
+  },
+  {
+    "source": "191738",
+    "kind": "pack",
+    "file": "pcm/09.dpc",
+    "n": 313344
+  },
+  {
+    "source": "798340",
+    "kind": "pack",
+    "file": "pcm/10.dpc",
+    "n": 220032
+  },
+  {
+    "source": "98479",
+    "kind": "pack",
+    "file": "pcm/11.dpc",
+    "n": 265536
+  },
+  {
+    "source": "98479",
+    "kind": "pack",
+    "file": "pcm/12.dpc",
+    "n": 265536
+  },
+  {
+    "source": "98479",
+    "kind": "floor",
+    "file": "pcm/13.dpc",
+    "n": 313344
+  },
+  {
+    "source": "98479",
+    "kind": "pack",
+    "file": "pcm/14.dpc",
+    "n": 265536
+  },
+  {
+    "source": "98479",
+    "kind": "pack",
+    "file": "pcm/15.dpc",
+    "n": 217728
+  },
+  {
+    "source": "317428",
+    "kind": "floor",
+    "file": "pcm/16.dpc",
+    "n": 337536
+  },
+  {
+    "source": "317428",
+    "kind": "floor",
+    "file": "pcm/17.dpc",
+    "n": 337536
+  },
+  {
+    "source": "73497",
+    "kind": "lead",
+    "file": "pcm/18.dpc",
+    "n": 84672
+  },
+  {
+    "source": "322855",
+    "kind": "lead",
+    "file": "pcm/19.dpc",
+    "n": 95040
+  },
+  {
+    "source": "322855",
+    "kind": "lead",
+    "file": "pcm/20.dpc",
+    "n": 82944
+  },
+  {
+    "source": "322855",
+    "kind": "reply",
+    "file": "pcm/21.dpc",
+    "n": 26496
+  },
+  {
+    "source": "322855",
+    "kind": "reply",
+    "file": "pcm/22.dpc",
+    "n": 63936
+  },
+  {
+    "source": "541304",
+    "kind": "lead",
+    "file": "pcm/23.dpc",
+    "n": 154944
+  },
+  {
+    "source": "462462",
+    "kind": "reply",
+    "file": "pcm/54.dpc",
+    "n": 50688
+  },
+  {
+    "source": "462462",
+    "kind": "reply",
+    "file": "pcm/55.dpc",
+    "n": 31680
+  },
+  {
+    "source": "462462",
+    "kind": "reply",
+    "file": "pcm/56.dpc",
+    "n": 30528
+  },
+  {
+    "source": "462462",
+    "kind": "drift",
+    "file": "pcm/57.dpc",
+    "n": 55296
+  },
+  {
+    "source": "462462",
+    "kind": "drift",
+    "file": "pcm/58.dpc",
+    "n": 68544
+  },
+  {
+    "source": "462462",
+    "kind": "drift",
+    "file": "pcm/59.dpc",
+    "n": 73152
+  },
+  {
+    "source": "191738",
+    "kind": "reply",
+    "file": "pcm/60.dpc",
+    "n": 20160
+  },
+  {
+    "source": "191738",
+    "kind": "reply",
+    "file": "pcm/61.dpc",
+    "n": 16128
+  },
+  {
+    "source": "191738",
+    "kind": "reply",
+    "file": "pcm/62.dpc",
+    "n": 19008
+  },
+  {
+    "source": "191738",
+    "kind": "drift",
+    "file": "pcm/63.dpc",
+    "n": 63360
+  },
+  {
+    "source": "191738",
+    "kind": "drift",
+    "file": "pcm/64.dpc",
+    "n": 68544
+  },
+  {
+    "source": "191738",
+    "kind": "drift",
+    "file": "pcm/65.dpc",
+    "n": 62208
+  },
+  {
+    "source": "98479",
+    "kind": "reply",
+    "file": "pcm/66.dpc",
+    "n": 36864
+  },
+  {
+    "source": "98479",
+    "kind": "reply",
+    "file": "pcm/67.dpc",
+    "n": 26496
+  },
+  {
+    "source": "98479",
+    "kind": "reply",
+    "file": "pcm/68.dpc",
+    "n": 33984
+  },
+  {
+    "kind": "horn",
+    "variant": "cargo",
+    "label": "深长大船笛 · Queen Mary 2",
+    "author": "skitchscharff",
+    "sourceURL": "https://freesound.org/people/skitchscharff/sounds/252867/",
+    "file": "pcm/69.dpc",
+    "n": 172224
+  },
+  {
+    "kind": "horn",
+    "variant": "cargo",
+    "label": "低沉双音 · 巡航船",
+    "author": "coalcon",
+    "sourceURL": "https://freesound.org/people/coalcon/sounds/636075/",
+    "file": "pcm/70.dpc",
+    "n": 144000
+  },
+  {
+    "kind": "horn",
+    "variant": "ferry",
+    "label": "渡轮远笛 · Staten Island",
+    "author": "nathanvladimirovich",
+    "sourceURL": "https://freesound.org/people/nathanvladimirovich/sounds/261846/",
+    "file": "pcm/71.dpc",
+    "n": 63936
+  },
+  {
+    "kind": "horn",
+    "variant": "ferry",
+    "label": "渡轮长笛 · Puget Sound",
+    "author": "GrayGaffer",
+    "sourceURL": "https://freesound.org/people/GrayGaffer/sounds/87785/",
+    "file": "pcm/72.dpc",
+    "n": 130176
+  },
+  {
+    "kind": "horn",
+    "variant": "tug",
+    "label": "短促船笛 · 港作船音色",
+    "author": "kathol",
+    "sourceURL": "https://freesound.org/people/kathol/sounds/37914/",
+    "file": "pcm/73.dpc",
+    "n": 92736
+  },
+  {
+    "kind": "horn",
+    "variant": "tug",
+    "label": "短促船笛 · 破冰船录音",
+    "author": "trezz77",
+    "sourceURL": "https://freesound.org/people/trezz77/sounds/546528/",
+    "file": "pcm/74.dpc",
+    "n": 53568
+  },
+  {
+    "kind": "thunder",
+    "variant": "",
+    "label": "远雷 · 低沉连滚",
+    "author": "dr19",
+    "sourceURL": "https://freesound.org/people/dr19/sounds/414064/",
+    "file": "pcm/75.dpc",
+    "n": 385920
+  },
+  {
+    "kind": "thunder",
+    "variant": "",
+    "label": "远雷 · 渐远长滚",
+    "author": "Bansemer",
+    "sourceURL": "https://freesound.org/people/Bansemer/sounds/648668/",
+    "file": "pcm/76.dpc",
+    "n": 537408
+  },
+  {
+    "kind": "thunder",
+    "variant": "",
+    "label": "远雷 · 宽缓尾声",
+    "author": "Bansemer",
+    "sourceURL": "https://freesound.org/people/Bansemer/sounds/648668/",
+    "file": "pcm/77.dpc",
+    "n": 453888
+  },
+  {
+    "kind": "thunder",
+    "variant": "",
+    "label": "海上远雷 · 爱尔兰海",
+    "author": "supercell10",
+    "sourceURL": "https://freesound.org/people/supercell10/sounds/393634/",
+    "file": "pcm/78.dpc",
+    "n": 430848
+  },
+  {
+    "kind": "waves",
+    "variant": "",
+    "label": "港湾浪 · 短浪拍岸",
+    "author": "Alex_hears_things",
+    "sourceURL": "https://freesound.org/people/Alex_hears_things/sounds/352356/",
+    "file": "pcm/79.dpc",
+    "n": 788544
+  },
+  {
+    "kind": "waves",
+    "variant": "",
+    "label": "港湾浪 · 大西洋岸",
+    "author": "freezound5",
+    "sourceURL": "https://freesound.org/people/freezound5/sounds/575560/",
+    "file": "pcm/80.dpc",
+    "n": 774144
+  },
+  {
+    "kind": "waves",
+    "variant": "",
+    "label": "港湾浪 · 刚过的浪头",
+    "author": "amholma",
+    "sourceURL": "https://freesound.org/people/amholma/sounds/376795/",
+    "file": "pcm/81.dpc",
+    "n": 611136
+  },
+  {
+    "kind": "rain",
+    "variant": "",
+    "label": "落雨 · 雨点拍窗",
+    "author": "AderuMoro",
+    "sourceURL": "https://freesound.org/people/AderuMoro/sounds/845591/",
+    "file": "pcm/82.dpc",
+    "n": 239040
+  },
+  {
+    "kind": "rain",
+    "variant": "",
+    "label": "落雨 · 均匀雨幕",
+    "author": "cb9382",
+    "sourceURL": "https://freesound.org/people/cb9382/sounds/872403/",
+    "file": "pcm/83.dpc",
+    "n": 595584
+  },
+  {
+    "kind": "rain",
+    "variant": "",
+    "label": "落雨 · 窗外密雨",
+    "author": "exuberate",
+    "sourceURL": "https://freesound.org/people/exuberate/sounds/580542/",
+    "file": "pcm/84.dpc",
+    "n": 625536
+  },
+  {
+    "kind": "wind",
+    "variant": "",
+    "label": "海风 · 河口开阔地",
+    "author": "James2nd",
+    "sourceURL": "https://freesound.org/people/James2nd/sounds/328709/",
+    "file": "pcm/85.dpc",
+    "n": 414144
+  },
+  {
+    "kind": "wind",
+    "variant": "",
+    "label": "海风 · 河口阵风",
+    "author": "James2nd",
+    "sourceURL": "https://freesound.org/people/James2nd/sounds/328709/",
+    "file": "pcm/86.dpc",
+    "n": 281664
+  },
+  {
+    "kind": "wind",
+    "variant": "",
+    "label": "海风 · 掠过高地",
+    "author": "Sandy-Ogilvie",
+    "sourceURL": "https://freesound.org/people/Sandy-Ogilvie/sounds/847257/",
+    "file": "pcm/87.dpc",
+    "n": 634752
+  },
+  {
+    "kind": "leaves",
+    "sourceURL": "https://freesound.org/people/arpeggio1980/sounds/523389",
+    "author": "arpeggio1980",
+    "label": "Forest, trees rustling in the wind.wav",
+    "foreign": true,
+    "file": "pcm/523389.dpc",
+    "n": 384000
+  },
+  {
+    "kind": "leaves",
+    "sourceURL": "https://freesound.org/people/Sheyvan/sounds/479430",
+    "author": "Sheyvan",
+    "label": "Ambience: Quiet Windy Forest (Stereo)",
+    "foreign": true,
+    "file": "pcm/479430.dpc",
+    "n": 384000
+  },
+  {
+    "kind": "brook",
+    "sourceURL": "https://freesound.org/people/Studio1212/sounds/581733",
+    "author": "Studio1212",
+    "label": "Forest stream New Zealand 02.wav",
+    "foreign": true,
+    "file": "pcm/581733.dpc",
+    "n": 432000
+  },
+  {
+    "kind": "brook",
+    "sourceURL": "https://freesound.org/people/malypejlou/sounds/592569",
+    "author": "malypejlou",
+    "label": "Small Forest Stream",
+    "foreign": true,
+    "file": "pcm/592569.dpc",
+    "n": 432000
+  },
+  {
+    "kind": "insects",
+    "sourceURL": "https://freesound.org/people/felix.blume/sounds/328293",
+    "author": "felix.blume",
+    "label": "Forest at night, crickets, cicadas and insects in the Sian Ka'an Biosphere Reserve",
+    "foreign": true,
+    "file": "pcm/328293.dpc",
+    "n": 408000
+  },
+  {
+    "kind": "insects",
+    "sourceURL": "https://freesound.org/people/felix.blume/sounds/466955",
+    "author": "felix.blume",
+    "label": "Night close to a river, crickets and frogs, bird sometimes.",
+    "foreign": true,
+    "file": "pcm/466955.dpc",
+    "n": 408000
+  },
+  {
+    "kind": "owl",
+    "sourceURL": "https://freesound.org/people/howebzar/sounds/415153",
+    "author": "howebzar",
+    "label": "Owl Hooting.mp3",
+    "foreign": true,
+    "file": "pcm/415153.dpc",
+    "n": 139200
+  },
+  {
+    "kind": "traffic",
+    "sourceURL": "https://freesound.org/people/Pfannkuchn/sounds/384476",
+    "author": "Pfannkuchn",
+    "label": "Cologne at night, Quiet street with cars passing by in the distance (Surround)",
+    "foreign": true,
+    "file": "pcm/384476.dpc",
+    "n": 408000
+  },
+  {
+    "kind": "traffic",
+    "sourceURL": "https://freesound.org/people/kyles/sounds/451181",
+    "author": "kyles",
+    "label": "room tone small trailer bedroom night quiet with distant highway traffic.flac",
+    "foreign": true,
+    "file": "pcm/451181.dpc",
+    "n": 288000
+  },
+  {
+    "kind": "tram",
+    "sourceURL": "https://freesound.org/people/rionka/sounds/475867",
+    "author": "rionka",
+    "label": "street distant tram noise",
+    "foreign": true,
+    "file": "pcm/475867.dpc",
+    "n": 336000
+  },
+  {
+    "kind": "tram",
+    "sourceURL": "https://freesound.org/people/guidofm/sounds/773532",
+    "author": "guidofm",
+    "label": "TRNTram_FieldRecording_Cinematis_Vol2_Tram4_Freebie",
+    "foreign": true,
+    "file": "pcm/773532.dpc",
+    "n": 288000
+  }
+]
