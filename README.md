@@ -1,61 +1,51 @@
 <div align="center">
-  <img src="docs/cover.svg" alt="SoundAtlas Normal — offline spatial ASMR" width="100%">
-  <br>
-  <a href="https://github.com/GaJaX/SoundAtlas-Normal/releases"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-7dcad1?style=for-the-badge&logo=android&logoColor=white"></a>
-  <img alt="Android API 29+" src="https://img.shields.io/badge/Android-API%2029%2B-233646?style=for-the-badge">
-  <img alt="ARM64" src="https://img.shields.io/badge/ABI-arm64--v8a-233646?style=for-the-badge">
-  <img alt="Offline" src="https://img.shields.io/badge/Audio-offline-233646?style=for-the-badge">
+  <img src="docs/cover.webp" alt="声境：海港小镇、月下密林、城市中心" width="100%">
 </div>
 
-# SoundAtlas Normal · 声境
+# 声境 · SoundAtlas Normal
 
-**A normal, standalone ASMR app.** Build a soundscape, not a playlist.
+一扇窗，外面是一张夜里的地图。把海鸥、雨、远船放到你想要的地方，它们就从那个方向、隔着那么远传过来。睡前听，或者干活的时候开着。
 
-声境是一个正常版的自然环境 ASMR 应用：不需要账号，不需要联网，也不是播放一段不断循环的录音。选择一个环境，将声源放进地图，再慢慢听它变化。
+An Android app for falling asleep to. Place gulls, rain or a far-off ship on a night map and hear each one from where you put it. Offline, no account.
 
-## Three places to unwind
+| 海港小镇 | 月下密林 | 城市中心 | 混音 |
+| :--: | :--: | :--: | :--: |
+| <img src="docs/harbor.webp" width="200" alt="海港小镇，正在播放"> | <img src="docs/forest.webp" width="200" alt="月下密林，正在播放"> | <img src="docs/city.webp" width="200" alt="城市中心，正在播放"> | <img src="docs/mix.webp" width="200" alt="混音抽屉"> |
 
-| 海港小镇 · Harbor town | 月夜森林 · Moonlit forest | 城市中心 · City center |
-| :--: | :--: | :--: |
-| <img src="docs/harbor.webp" width="260" alt="Harbor map"> | <img src="docs/forest.webp" width="260" alt="Forest map"> | <img src="docs/city.webp" width="260" alt="City map"> |
-| 海鸥、海风、浪声、远处船笛 | 树叶、溪流、虫鸣、猫头鹰 | 雨声、远处车流、有轨电车 |
+界面图由应用自己的绘制代码在电脑上跑出来，不是真机截图。地图是虚构的。
 
-*Above: actual bundled fictional map assets, not screenshots of live geographic data.*
+## 能做什么
 
-## Make the scene your own
+- **去哪儿听**：三个地方，九份现成的配方，点标题下面那行就能换。
+- **放声音**：点一下选，再点地图；或者直接从抽屉里拖出来。船只能放海上，溪流得挨着水，放不了的地方会暗下去。
+- **看得见的声音**：哪里响，哪里就亮、就动。远处的雷先看见闪，过几秒才听见。
+- **窗户**：开着、留条缝、关上，听起来都不一样；还能换个朝向。
+- **定时和熄灯**：到点慢慢收声。熄灯以后屏幕几乎全黑，点一下再亮。
+- 关了屏幕继续播。不联网，不要账号。配方能存成文件，也能再读回来。
 
-- **聆听 / Listen** — 9 presets across the three environments; a quick start for winding down.
-- **地图 / Map** — place, move or remove sound sources, with distance and position affecting stereo playback.
-- **混音 / Mix** — set independent levels for environmental layers; combine rain, thunder, wind and local sounds.
-- **流光 / Flow** — in v1.1.0, a gentle audio-reactive background, with reactive, steady or still motion.
-- **离线 / Offline** — real field recording excerpts, locally rendered stereo audio and background playback.
+声音是随机编排的，不是一段录音来回放。距离、窗户和回声按物理规律近似，不是现场测量，也没有医疗用途。
 
-This soundscape model uses randomized natural events, attenuation, filtering and approximate reflections. It is a creative ambient experience, not an acoustic measurement or a medical product.
+## 安装
 
-## Releases
+Android 10 以上，arm64。安装包在 [Releases](https://github.com/GaJaX/SoundAtlas-Normal/releases)。
 
-| Version | Description |
-| --- | --- |
-| **[v1.1.0](https://github.com/GaJaX/SoundAtlas-Normal/releases/tag/v1.1.0)** | Recommended: audio-reactive flowing background |
-| [v1.0.0 APK](https://github.com/GaJaX/SoundAtlas-Normal/releases/tag/v1.1.0) | Baseline: native map, presets and mixer |
+目前放出来的是 1.1.0，还是旧界面。这里的源码是 2.0.0，还没在真机上完整试过，也还没发布。旧版存的配方，新版能直接接着用。
 
-Android 10+ (API 29), target SDK 36, ARM64 only. Download the APK matching your device. These are public-distribution builds with an audited recording bank and a separate signing identity. Earlier personal builds signed by other keys may require uninstalling before installing the corresponding public build; export your scene first.
-
-## Project
-
-The initial Git commit contains **only the latest public edition (v1.1.0)**. The first GitHub Release includes the v1.0.0 baseline APK as a historical installer alongside v1.1.0; no historical source is committed.
+## 源码
 
 ```
-android/   Android package reconstruction: Dalvik assembly, resources, assets
-visuals/   Java implementation reference for the flowing background
-docs/      Actual map previews, architecture and recording credits
-build.sh   Rebuild and align an unsigned APK locally
+src/       界面，原生 Java，没有 WebView
+kit/       跟「不正常声境」共用的一套控件
+engine/    声音引擎：smali 和 arm64 混音库，沿用 1.1.0
+assets/    录音、地形、字体
+res/       图标
+build.sh   编译、打包、签名
 ```
 
-The release snapshot is a rebuildable APK-level project rather than the original Gradle/Java/C++ development tree. The native ARM64 mixer is supplied as a prebuilt library. See [build notes](docs/BUILD.md) for tool requirements. APK signature and package metadata have been checked; on-device functional and performance testing is still recommended.
+1.1.0 的原始工程没留下来，引擎是从安装包里还原的，所以是 smali。怎么编见 [docs/BUILD.md](docs/BUILD.md)。
 
-## Audio credits
+同一个声境，另一个脾气：[不正常声境](https://github.com/GaJaX/SoundAtlas-UnNormal)。
 
-SoundAtlas uses field recordings licensed under CC0 or CC BY 4.0. See [recording contributors and licenses](docs/AUDIO-CREDITS.txt). The public bank uses 69 samples selected for redistributability. All maps are fictional. The individual recording licenses apply to the recordings; this showcase does not grant a separate license to the application code.
+## 录音
 
-<div align="center"><sub>SoundAtlas Normal · A small place to listen.</sub></div>
+69 段录音，CC0 或 CC BY 4.0，作者和许可逐条写在 [docs/AUDIO-CREDITS.txt](docs/AUDIO-CREDITS.txt)，应用里「混音 → 关于和录音署名」也能看到。数字和英文用 Geist 字体（SIL OFL 1.1，[许可](assets/OFL-Geist.txt)）。这些许可只管录音和字体，应用代码没有另外授权。

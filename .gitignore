@@ -1,6 +1,4 @@
 build/
-android/build/
-android/dist/
 *.apk
 *.aab
 *.jks
