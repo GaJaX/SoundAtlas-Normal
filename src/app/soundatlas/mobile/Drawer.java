@@ -112,7 +112,7 @@ final class Drawer {
 
   /** 改完一项：标成自己的，告诉引擎，存下来 */
   private void changed(Mark m) {
-    if (m != null) s.ears.cut(m);
+    if (m != null && !m.event()) s.ears.cut(m); // 船笛、雷、电车叫出去就收不回来，引擎也不掐
     s.dirty();
     save();
   }
@@ -146,7 +146,6 @@ final class Drawer {
     if (m.kind == 5 && m.far() > m.radius) { s.say("传不到你这儿，把「传多远」调大些"); return; }
     s.host.taste(m);
     if (!m.event() && m.kind != 0) s.ears.ring(m.x, m.y, Things.COL[m.kind], 1, m.radius, m.far());
-    else if (m.event() && m.far() / 340 > 1.5) s.say(Math.round(m.far() / 340) + " 秒后传到你这儿");
   }
 
   private void drop(Mark m) {

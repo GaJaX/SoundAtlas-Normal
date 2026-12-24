@@ -108,7 +108,7 @@ public final class Main extends Activity implements Show.Host {
       until = Double.isInfinite(e.stopAt) ? Long.MAX_VALUE : SystemClock.elapsedRealtime() + (long) ((e.stopAt - e.seconds) * 1000);
       if (taste != null && e.seconds > 0) {
         int t = show.plan.tag(taste);
-        if (t > 0 && t != 99) e.previews.add(new int[] {t});
+        if (t > 0 && t != 99) { Ear.soon(t); e.previews.add(new int[] {t}); }
         taste = null;
       }
       return;

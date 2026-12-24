@@ -209,6 +209,7 @@ final class Show extends Shell {
       pageDir = p.world > plan.world ? 1 : -1;
       cam.frozen = true;
     }
+    hurry();
     if (moved) head.set(Scene.WORLD[p.world]);
     plan = p;
     sel = null;
@@ -759,7 +760,7 @@ final class Show extends Shell {
   Drag drag;
   private Mark under;
   private boolean pan, moved, pinch, twice;
-  private double x0, y0, cx, cy, lx, ly, vx, vy, pd, ps, pwx, pwy, tapX, tapY;
+  private double x0, y0, cx, cy, pd, ps, pwx, pwy, tapX, tapY;
   private long tapT;
 
   private Mark hit(double x, double y) {
@@ -780,7 +781,7 @@ final class Show extends Shell {
     if (plan == null || !anchored || page != null) return true;
     double x = e.getX() / dp, y = e.getY() / dp - top;
     switch (e.getActionMasked()) {
-      case MotionEvent.ACTION_DOWN: down(x, y, e.getEventTime()); break;
+      case MotionEvent.ACTION_DOWN: steps = 0; trace(x, y, e.getEventTime()); down(x, y, e.getEventTime()); break;
       case MotionEvent.ACTION_POINTER_DOWN:
         if (e.getPointerCount() != 2) break;
         double[] q = two(e);
@@ -795,7 +796,7 @@ final class Show extends Shell {
         break;
       case MotionEvent.ACTION_MOVE:
         if (pinch && e.getPointerCount() > 1) spread(two(e));
-        else if (pan) move(x, y);
+        else if (pan) { trace(x, y, e.getEventTime()); move(x, y); }
         break;
       case MotionEvent.ACTION_POINTER_UP:
         if (!pinch || e.getPointerCount() > 2) break;
@@ -809,6 +810,26 @@ final class Show extends Shell {
         pan = false;
     }
     return true;
+  }
+
+  /** 手指最近十六步：在哪，几点 */
+  private final double[] trail = new double[48];
+  private int steps;
+
+  private void trace(double x, double y, long t) {
+    int i = steps++ % 16 * 3;
+    trail[i] = x;
+    trail[i + 1] = y;
+    trail[i + 2] = t;
+  }
+
+  /** 松手前这几十毫秒手有多快，每秒多少 dp。停住了再松手就是 0 */
+  private double[] speed(long t) {
+    int z = steps - 1, b = z;
+    while (b > 0 && steps - b < 16 && t - trail[(b - 1) % 16 * 3 + 2] <= 80) b--;
+    int i = z % 16 * 3, j = b % 16 * 3;
+    double dt = trail[i + 2] - trail[j + 2];
+    return dt < 8 || t - trail[i + 2] > 50 ? a(0, 0) : a((trail[i] - trail[j]) / dt * 1e3, (trail[i + 1] - trail[j + 1]) / dt * 1e3);
   }
 
   /** 两根手指：中点和间距 */
@@ -830,11 +851,8 @@ final class Show extends Shell {
     pan = true;
     moved = false;
     twice = t - tapT < 300 && Math.hypot(x - tapX, y - tapY) < 30;
-    x0 = lx = x;
-    y0 = ly = y;
-    vx = vy = 0;
-    cx = cam.x.v;
-    cy = cam.y.v;
+    x0 = x;
+    y0 = y;
     if (put >= 0) ask();
   }
 
@@ -846,13 +864,17 @@ final class Show extends Shell {
       if (under != null && under != YOU && put < 0) {
         if (!sheet.kind.equals("src") || sel != under) sheet.close();
         drag = new Drag(under, under.sx, under.sy);
-      } else { cam.held = true; from = null; }
+      } else { // 从这一刻的手和镜头算起，不然地图会先跳一下
+        cam.held = true;
+        from = null;
+        x0 = x;
+        y0 = y;
+        dx = dy = 0;
+        cx = cam.x.v;
+        cy = cam.y.v;
+      }
     }
     if (drag != null) { drag.x = cam.wx(x); drag.y = cam.wy(y - 10); return; }
-    vx = x - lx;
-    vy = y - ly;
-    lx = x;
-    ly = y;
     cam.set(cx - dx / cam.s.v, cy + dy / cam.s.v, cam.s.v);
   }
 
@@ -863,7 +885,7 @@ final class Show extends Shell {
       if (real) settle(d);
       return;
     }
-    if (moved) { cam.go(cam.x.v - vx * 7 / cam.s.v, cam.y.v + vy * 7 / cam.s.v, cam.s.v, false); return; }
+    if (moved) { double[] v = real ? speed(t) : a(0, 0); cam.fling(v[0], v[1]); return; }
     if (!real) return;
     if (put >= 0) {
       Mark m = place(put, cam.wx(x), cam.wy(y), putMove);

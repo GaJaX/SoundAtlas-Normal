@@ -29,7 +29,7 @@ An Android app for falling asleep to. Place gulls, rain or a far-off ship on a n
 
 Android 10 以上，arm64。安装包在 [Releases](https://github.com/GaJaX/SoundAtlas-Normal/releases)。
 
-目前放出来的是 1.1.0，还是旧界面。这里的源码是 2.0.0，还没在真机上完整试过，也还没发布。
+目前放出来的是 1.1.0，还是旧界面。这里的源码是 2.0.1，正在真机上试，还没发布。
 
 从 1.x 换到 2.0 要先卸载旧版：2.0 起换了新的签名，手机不让直接盖着装。卸载会清掉存着的配方，先在旧版里导出（三个地方各导一份），装好新版再从「去哪儿听 → 导入配方」读回来。
 
@@ -38,7 +38,7 @@ Android 10 以上，arm64。安装包在 [Releases](https://github.com/GaJaX/Sou
 ```
 src/       界面，原生 Java，没有 WebView
 kit/       跟「不正常声境」共用的一套控件
-engine/    声音引擎：smali 和 arm64 混音库，沿用 1.1.0
+engine/    声音引擎：smali 和 arm64 混音库，来自 1.1.0
 assets/    录音、地形、字体
 res/       图标
 build.sh   编译、打包、签名
@@ -50,4 +50,4 @@ build.sh   编译、打包、签名
 
 ## 录音
 
-69 段录音，CC0 或 CC BY 4.0，作者和许可逐条写在 [docs/AUDIO-CREDITS.txt](docs/AUDIO-CREDITS.txt)，应用里「混音 → 关于和录音署名」也能看到。数字和英文用 Geist 字体（SIL OFL 1.1，[许可](assets/OFL-Geist.txt)）。这些许可只管录音和字体，应用代码没有另外授权。
+68 段录音，CC0 或 CC BY 4.0，作者和许可逐条写在 [docs/AUDIO-CREDITS.txt](docs/AUDIO-CREDITS.txt)，应用里「混音 → 关于和录音署名」也能看到。数字和英文用 Geist 字体（SIL OFL 1.1，[许可](assets/OFL-Geist.txt)）。这些许可只管录音和字体，应用代码没有另外授权。

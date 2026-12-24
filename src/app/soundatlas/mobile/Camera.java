@@ -66,6 +66,7 @@ final class Camera {
 
   void go(double x, double y, double s, boolean jump) {
     double[] q = bound(x, y, s);
+    this.x.hz = this.y.hz = 1.7;
     this.x.to = q[0];
     this.y.to = q[1];
     this.s.to = s;
@@ -73,6 +74,15 @@ final class Camera {
   }
 
   void set(double x, double y, double s) { go(x, y, s, true); }
+
+  /** 松手以后接着手的速度滑出去，一路慢下来。vx vy 每秒多少 dp */
+  void fling(double vx, double vy) {
+    double w = TAU * 1.1, k = Math.min(1, 4200 / Math.max(1, Math.hypot(vx, vy))) / w / s.v;
+    go(x.v - vx * k, y.v + vy * k, s.v, false);
+    x.hz = y.hz = 1.1;
+    x.d = (x.to - x.v) * w;
+    y.d = (y.to - y.v) * w;
+  }
 
   private void land() {
     x.set(x.to);
@@ -94,7 +104,8 @@ final class Camera {
     double W, H, x, y, s, bw, bh, cx, cy;
     volatile boolean busy;
 
-    void make(int w, double W, double H, double x, double y, double s, double dp) {
+    /** soft 是测试里用的：软件画布画不了显存里的图 */
+    void make(int w, double W, double H, double x, double y, double s, double dp, boolean soft) {
       this.w = w;
       this.W = W;
       this.H = H;
@@ -106,15 +117,23 @@ final class Camera {
       cx = bw / 2;
       cy = H * AY + H * .7 * PAD;
       Ground.Eye v = new Ground.Eye(x, y, s, cx, cy, bw, bh);
-      land = fresh(land, dp);
-      if (w == 0) sea = fresh(sea, dp);
-      glow = fresh(glow, .5);
-      Pen c = pen(land, dp);
-      Ground.paint(w == 0 ? pen(sea, dp) : c, c, w, v, false);
-      Ground.warm(pen(glow, .5), w, v);
-      land.prepareToDraw();
-      if (w == 0) sea.prepareToDraw();
+      Bitmap a = desk[0] = fresh(desk[0], dp), b = w == 0 ? desk[1] = fresh(desk[1], dp) : null, g = desk[2] = fresh(desk[2], .5);
+      Pen c = pen(a, dp);
+      Ground.paint(w == 0 ? pen(b, dp) : c, c, w, v, false);
+      Ground.warm(pen(g, .5), w, v);
+      land = up(land, a, soft);
+      if (w == 0) sea = up(sea, b, soft);
+      glow = up(glow, g, soft);
     }
+
+    private static Bitmap up(Bitmap old, Bitmap b, boolean soft) {
+      if (old != null) old.recycle();
+      Bitmap q = soft ? null : Shell.gpu(b);
+      return q != null ? q : b.copy(Bitmap.Config.ARGB_8888, false);
+    }
+
+    /** 几张底图轮流用的画板 */
+    private static final Bitmap[] desk = new Bitmap[3];
 
     private Bitmap fresh(Bitmap b, double k) {
       int a = (int) Math.round(bw * k), z = (int) Math.round(bh * k);
@@ -135,6 +154,7 @@ final class Camera {
   private Plate near, wide;
   private double mix;
   private boolean job;
+  boolean soft;
   private double seen;
 
   private boolean mine(Plate p, int w) { return !p.busy && p.w == w && p.W == sh.W && p.H == sh.H; }
@@ -194,10 +214,10 @@ final class Camera {
 
   private void bake(Plate p, int w, double[] at) {
     double W = sh.W, H = sh.H, dp = p == plate[2] ? 1 : Math.min(2, sh.dp);
-    if (sh.manual) { p.make(w, W, H, at[0], at[1], at[2], dp); return; }
+    if (sh.manual) { p.make(w, W, H, at[0], at[1], at[2], dp, true); return; }
     p.busy = job = true;
     baker.execute(() -> {
-      p.make(w, W, H, at[0], at[1], at[2], dp);
+      p.make(w, W, H, at[0], at[1], at[2], dp, soft);
       sh.post(() -> { p.busy = job = false; });
     });
   }

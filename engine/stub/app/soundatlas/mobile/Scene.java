@@ -12,6 +12,15 @@ final class Scene {
   static int[][] PALETTE;
   static byte[][] waters;
   int world;
+  double heading;
+  String win;
+  Src[] layers;
+
+  static final class Src {
+    int k, tag;
+    boolean on;
+    double vol;
+  }
 
   Scene(JSONObject o) {}
 

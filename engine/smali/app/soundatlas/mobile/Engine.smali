@@ -2247,166 +2247,10 @@
 .end method
 
 .method note(Lapp/soundatlas/mobile/Engine$Clip;IDDDDDDDDDD)V
-    .locals 12
+    .locals 0
 
-    if-eqz p1, :cond_1
+    invoke-static/range {p0 .. p22}, Lapp/soundatlas/mobile/Ear;->note(Lapp/soundatlas/mobile/Engine;Lapp/soundatlas/mobile/Engine$Clip;IDDDDDDDDDD)V
 
-    const-wide v0, 0x3f1a36e2eb1c432dL    # 1.0E-4
-
-    cmpg-double v0, p11, v0
-
-    if-gez v0, :cond_0
-
-    goto/16 :goto_0
-
-    :cond_0
-    invoke-static/range {p1 .. p22}, Lapp/soundatlas/mobile/Waves;->note(Lapp/soundatlas/mobile/Engine$Clip;IDDDDDDDDDD)V
-
-    .line 44
-    iget-object v0, p0, Lapp/soundatlas/mobile/Engine;->s:Lapp/soundatlas/mobile/Scene;
-
-    iget-wide v0, v0, Lapp/soundatlas/mobile/Scene;->heading:D
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->cos(D)D
-
-    move-result-wide v0
-
-    mul-double v0, v0, p7
-
-    iget-object v2, p0, Lapp/soundatlas/mobile/Engine;->s:Lapp/soundatlas/mobile/Scene;
-
-    iget-wide v2, v2, Lapp/soundatlas/mobile/Scene;->heading:D
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->sin(D)D
-
-    move-result-wide v2
-
-    mul-double v2, v2, p9
-
-    sub-double/2addr v0, v2
-
-    const-wide v2, 0x3febd70a3d70a3d7L    # 0.87
-
-    mul-double/2addr v0, v2
-
-    .line 45
-    invoke-static/range {p7 .. p10}, Ljava/lang/Math;->hypot(DD)D
-
-    move-result-wide v2
-
-    const-wide/high16 v4, 0x3ff0000000000000L    # 1.0
-
-    invoke-static {v4, v5, v2, v3}, Ljava/lang/Math;->max(DD)D
-
-    move-result-wide v2
-
-    div-double/2addr v0, v2
-
-    sub-double v2, v4, v0
-
-    const-wide/high16 v6, 0x4000000000000000L    # 2.0
-
-    div-double/2addr v2, v6
-
-    invoke-static {v2, v3}, Ljava/lang/Math;->sqrt(D)D
-
-    move-result-wide v2
-
-    add-double/2addr v0, v4
-
-    div-double/2addr v0, v6
-
-    invoke-static {v0, v1}, Ljava/lang/Math;->sqrt(D)D
-
-    move-result-wide v0
-
-    .line 46
-    iget-object v6, p1, Lapp/soundatlas/mobile/Engine$Clip;->data:Ljava/nio/ByteBuffer;
-
-    iget p1, p1, Lapp/soundatlas/mobile/Engine$Clip;->frames:I
-
-    move-wide/from16 v7, p5
-
-    double-to-float v7, v7
-
-    mul-double v2, v2, p11
-
-    double-to-float v2, v2
-
-    mul-double v0, v0, p11
-
-    double-to-float v0, v0
-
-    const-wide v8, -0x3fe6de04abbbd2e8L    # -6.283185307179586
-
-    mul-double v8, v8, p13
-
-    const-wide v10, 0x40e7700000000000L    # 48000.0
-
-    div-double/2addr v8, v10
-
-    invoke-static {v8, v9}, Ljava/lang/Math;->exp(D)D
-
-    move-result-wide v8
-
-    sub-double/2addr v4, v8
-
-    double-to-float v1, v4
-
-    mul-double v3, p11, p15
-
-    double-to-float v3, v3
-
-    move-wide/from16 v4, p17
-
-    double-to-float v4, v4
-
-    move-wide/from16 v8, p19
-
-    double-to-float v5, v8
-
-    move-wide/from16 v8, p21
-
-    double-to-float v8, v8
-
-    move/from16 p6, p1
-
-    move/from16 p7, p2
-
-    move-wide/from16 p8, p3
-
-    move/from16 p12, v0
-
-    move/from16 p13, v1
-
-    move/from16 p11, v2
-
-    move/from16 p14, v3
-
-    move/from16 p15, v4
-
-    move/from16 p16, v5
-
-    move-object/from16 p5, v6
-
-    move/from16 p10, v7
-
-    move/from16 p17, v8
-
-    invoke-static/range {p5 .. p17}, Lapp/soundatlas/mobile/Engine;->voice(Ljava/nio/ByteBuffer;IIDFFFFFFFF)I
-
-    move-result p1
-
-    if-nez p1, :cond_1
-
-    iget p1, p0, Lapp/soundatlas/mobile/Engine;->voicesDropped:I
-
-    add-int/lit8 p1, p1, 0x1
-
-    iput p1, p0, Lapp/soundatlas/mobile/Engine;->voicesDropped:I
-
-    :cond_1
-    :goto_0
     return-void
 .end method
 
@@ -4066,7 +3910,7 @@
 
     iget v2, v1, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {v2}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {v2}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     const-wide v2, 0x3fb999999999999aL    # 0.1
 
@@ -4112,7 +3956,7 @@
     :cond_16
     iget v2, v1, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {v2}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {v2}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     iget-object v2, v0, Lapp/soundatlas/mobile/Engine;->due:[D
 
@@ -4262,7 +4106,7 @@
     if-ne v0, v8, :cond_a
 
     .line 200
-    invoke-static {v5}, Lapp/soundatlas/mobile/Engine;->reset(I)V
+    invoke-static {v5}, Lapp/soundatlas/mobile/Ear;->reset(I)V
 
     iget-object v0, v1, Lapp/soundatlas/mobile/Engine;->llast:[I
 
@@ -5263,7 +5107,7 @@
 
     iget v2, v2, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {v2}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {v2}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     add-int/lit8 v1, v1, 0x1
 
@@ -5274,7 +5118,7 @@
 
     iget v6, v6, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {v6}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {v6}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     add-int/lit8 v5, v5, 0x1
 
@@ -5374,7 +5218,7 @@
     :cond_8
     iget p2, p1, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {p2}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {p2}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     iget p2, p0, Lapp/soundatlas/mobile/Engine;->flockTag:I
 
@@ -5434,7 +5278,7 @@
     :cond_b
     iget v7, v6, Lapp/soundatlas/mobile/Scene$Src;->tag:I
 
-    invoke-static {v7}, Lapp/soundatlas/mobile/Engine;->cut(I)V
+    invoke-static {v7}, Lapp/soundatlas/mobile/Ear;->cut(I)V
 
     iget-object v7, p0, Lapp/soundatlas/mobile/Engine;->due:[D
 

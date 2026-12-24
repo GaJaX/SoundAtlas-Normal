@@ -18,7 +18,7 @@ final class Ears {
     Mark m;
     Engine.Clip clip;
     double t, dur, str, rate, from, x, y, born;
-    boolean bed, fired;
+    boolean bed, fired, near;
     float[] env;
   }
 
@@ -82,7 +82,8 @@ final class Ears {
     c.y = q.y;
     c.rate = q.rate;
     c.from = q.from;
-    c.t = born + q.at - q.now + .1 - (bed ? 0 : d / 340);
+    c.near = !bed && q.at - q.now < d / 340 - .3; // 点了「听一声」，不走路，马上响
+    c.t = born + q.at - q.now + .1 - (bed || c.near ? 0 : d / 340);
     c.dur = (q.clip.frames / (double) RATE - q.from) / q.rate;
     c.str = bed ? .8 : bank == Engine.LEAD ? .7 : bank == Engine.REPLY || bank == Engine.PACK ? .6 : bank == Engine.FLOOR || bank == Engine.DRIFT ? 0 : .55 + m.vol * .5;
     c.env = env(q.clip);
@@ -98,7 +99,7 @@ final class Ears {
     if (!m.event()) return;
     if (m.kind == 2) m.flash = 1;
     if (m.kind == 11) m.run = 0;
-    m.note = m.kind != 11 && d > 510 ? Math.round(d / 340) + " 秒后听到" : "";
+    m.note = m.kind != 11 && d > 510 && !c.near ? Math.round(d / 340) + " 秒后听到" : "";
     m.noteT = s.T;
   }
 

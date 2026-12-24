@@ -14,6 +14,13 @@ final class Engine {
   volatile float focus;
   volatile int flockTag;
   double stopAt;
+  volatile int voicesDropped;
+
+  static native void reset(int rate);
+
+  static native void cut(int tag);
+
+  static native int voice(java.nio.ByteBuffer data, int frames, int tag, double at, float rate, float left, float right, float tone, float wet, float in, float out, float from);
 
   static final class Clip {
     java.nio.ByteBuffer data;
