@@ -29,7 +29,7 @@ An Android app for falling asleep to. Place gulls, rain or a far-off ship on a n
 
 Android 10 以上，arm64。安装包在 [Releases](https://github.com/GaJaX/SoundAtlas-Normal/releases)。
 
-最新是 2.0.1，比 1.1.0 响很多，第一次听先把手机音量调小。
+2.0 起比 1.1.0 响很多，第一次听先把手机音量调小。
 
 从 1.x 换到 2.0 要先卸载旧版：2.0 起换了新的签名，手机不让直接盖着装。卸载会清掉存着的配方，先在旧版里导出（三个地方各导一份），装好新版再从「去哪儿听 → 导入配方」读回来。
 

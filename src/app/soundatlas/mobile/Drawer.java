@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import app.soundatlas.kit.Ico;
@@ -39,8 +40,14 @@ final class Drawer {
   void step() {
     if (alive.isEmpty()) return;
     if (s.sheet.getVisibility() != View.VISIBLE) { alive.clear(); return; }
-    alive.removeIf(v -> v.getTag() != null && v.getParent() == null);
+    alive.removeIf(this::gone);
     for (View v : alive) v.invalidate();
+  }
+
+  /** 抽屉换了内容，这个小图已经不在里面了 */
+  private boolean gone(View v) {
+    for (ViewParent p = v.getParent(); p != null; p = p.getParent()) if (p == s.sheet) return false;
+    return true;
   }
 
   private <V extends View> V live(V v) {
