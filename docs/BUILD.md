@@ -18,6 +18,16 @@ bash build.sh
 
 产物是 `build/SoundAtlas-Normal.apk`。仓库里没有签名密钥；自己签的包装不进已经装了发布版的手机，得先卸载，卸载前先导出配方。
 
+## 发布版的签名
+
+2.0.0 起，声境和不正常声境共用一把新钥匙，跟更早的发布版不是同一把。证书指纹（SHA-256）：
+
+```
+a25af85839e2f6c118382b041d7e455e9feaf78f3d551dcec9066530831ef567
+```
+
+用 `apksigner verify --print-certs` 看下载来的包，指纹对得上才是这里发布的。
+
 ## 怎么拼起来的
 
 - `engine/smali`：`Engine`、`Scene`、`Player` 三个类，从 1.1.0 安装包还原。跟 1.1.0 只差一行：`Engine.note` 里多调一次 `Waves.note`，把每一声什么时候、从哪儿、多响告诉界面。编成 `classes2.dex`。
